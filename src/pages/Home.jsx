@@ -102,10 +102,20 @@ export default function Home() {
                 cashmere with calm, architectural silhouettes for women and men.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button to="/products?gender=women" variant="primary" size="lg">
+                <Button
+                  to="/products?gender=women"
+                  variant="secondary"
+                  size="lg"
+                  className="w-full sm:w-52"
+                >
                   Shop Women
                 </Button>
-                <Button to="/products?gender=men" variant="secondary" size="lg">
+                <Button
+                  to="/products?gender=men"
+                  variant="secondary"
+                  size="lg"
+                  className="w-full sm:w-52"
+                >
                   Shop Men
                 </Button>
               </div>
