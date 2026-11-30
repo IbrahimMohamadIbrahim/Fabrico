@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-cream: #F7F3EE;
+  --color-white: #FFFFFF;
+  --color-charcoal: #1A1A1A;
+  --color-grey: #6B6B6B;
+  --color-sand: #D8C9B6;
+  --color-gold: #B08D57;
+  --color-gold-dark: #8C6D3F;
+  --color-border: #E6DFD5;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing & Radii */
+  --spacing-section: 5.5rem;
+  --spacing-section-sm: 3.5rem;
+  --radius-sharp: 0px;
+  --radius-soft: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle linen / paper-grain texture (<5% opacity) */
+.bg-linen-grain {
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231A1A1A' stroke-opacity='0.03' stroke-width='1'%3E%3Cpath d='M0 8h64M0 24h64M0 40h64M0 56h64'/%3E%3Cpath d='M8 0v64M24 0v64M40 0v64M56 0v64' stroke-opacity='0.025'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fine diagonal twill pattern for footer bands, badges, empty states */
+.bg-twill {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(26, 26, 26, 0.035) 6px,
+    rgba(26, 26, 26, 0.035) 7px
+  );
+}
+
+.bg-twill-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(176, 141, 87, 0.09) 6px,
+    rgba(176, 141, 87, 0.09) 7px
+  );
+}
+
+/* Dashed stitch border */
+.border-stitch {
+  border: 1px dashed rgba(26, 26, 26, 0.28);
+}
+
+.border-stitch-gold {
+  border: 1px dashed rgba(176, 141, 87, 0.65);
+}
+
+/* Thin gold thread divider */
+.thread-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(176, 141, 87, 0.45) 18%,
+    rgba(176, 141, 87, 0.85) 50%,
+    rgba(176, 141, 87, 0.45) 82%,
+    transparent 100%
+  );
+}
+
+/* Gold thread underline animation on links */
+.link-thread {
+  position: relative;
+  display: inline-block;
+}
+
+.link-thread::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-thread:hover::after,
+.link-thread:focus-visible::after,
+.link-thread-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Image hover zoom like fabric drawn closer */
+.fabric-zoom {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .fabric-zoom {
+  transform: scale(1.045);
+}
+
+/* Woven thread draw-in animation */
+@keyframes threadDraw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-thread-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: threadDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Gentle fade-up on scroll */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-thread-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fabric-zoom,
+  .link-thread::after {
+    transition: none;
+  }
+}
