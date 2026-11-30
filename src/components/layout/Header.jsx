@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import Logo from '../common/Logo';
@@ -19,6 +19,19 @@ export default function Header() {
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const trimmed = searchTerm.trim();
@@ -28,7 +41,8 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b border-border">
+    <>
+      <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
         {/* Mobile menu trigger */}
         <div className="flex items-center gap-2 lg:hidden">
@@ -108,15 +122,16 @@ export default function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer (rendered outside <header> so backdrop-blur doesn't trap fixed positioning) */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-charcoal/45"
+            className="absolute inset-0 bg-charcoal/45 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative w-80 max-w-[86vw] h-full bg-cream border-r border-border flex flex-col p-6">
+          <div className="relative w-80 max-w-[86vw] h-full bg-cream border-r border-border flex flex-col p-6 overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between pb-5 border-b border-border">
               <Logo size={34} showWordmark />
               <button
@@ -176,6 +191,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
