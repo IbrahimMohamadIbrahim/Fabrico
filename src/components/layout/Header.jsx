@@ -58,8 +58,12 @@ export default function Header() {
 
         {/* Brand Seal + Desktop Wordmark */}
         <Link to="/" aria-label="Fabrico home" className="shrink-0 flex items-center">
-          <Logo size={38} variant="light" className="hidden sm:inline-flex" showWordmark />
-          <Logo size={34} variant="light" className="sm:hidden" showWordmark={false} />
+          <span className="hidden sm:inline-flex">
+            <Logo size={38} variant="light" showWordmark />
+          </span>
+          <span className="inline-flex sm:hidden">
+            <Logo size={34} variant="light" showWordmark={false} />
+          </span>
         </Link>
 
         {/* Desktop Nav */}
